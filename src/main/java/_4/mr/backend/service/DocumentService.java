@@ -45,16 +45,26 @@ public class DocumentService {
 
         for (Object[] document : documents) {
             Map<String, Object> map = new HashMap<>();
+            String name = document[1].toString(); // Get the name value
+            String type = ""; // Initialize type
+
+            // Extract file extension from the name
+            int dotIndex = name.lastIndexOf('.');
+            if (dotIndex != -1 && dotIndex < name.length() - 1) {
+                type = name.substring(dotIndex + 1); // Get the part after the last dot
+            }
+
             map.put("id", document[0]);
-            map.put("name", document[1]);
+            map.put("name", name);
             map.put("category", document[2]);
-            map.put("type", document[3]);
+            map.put("type", type); // Use the extracted file extension
             map.put("uploadDate", document[4]);
             result.add(map);
         }
 
         return result;
     }
+
     // Méthode pour retourner List<Map<String, Object>>
     public List<Map<String, Object>> getDocumentFieldsById(Long id) {
         List<Object[]> rows = documentRepository.getDocumentById(id);

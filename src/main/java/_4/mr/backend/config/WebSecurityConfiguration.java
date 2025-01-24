@@ -41,7 +41,7 @@ public class WebSecurityConfiguration {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/login", "/register","/forgot-password", "/verify-otp", "/reset-password").permitAll()
-//                        .requestMatchers("/documents/**").permitAll()
+                       .requestMatchers("/documents/**").permitAll()
                         .requestMatchers("/api/**").authenticated()
                 )
                 .sessionManagement(session -> session
