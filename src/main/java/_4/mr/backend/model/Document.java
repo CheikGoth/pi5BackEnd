@@ -1,22 +1,29 @@
 package _4.mr.backend.model;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.UUID;
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.GenericGenerator;
+
+import lombok.AccessLevel;
 import lombok.Data;
+import lombok.Setter;
 @Entity
 @Data
 
 public class Document {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
+    @GeneratedValue
+    @Column(nullable = false, updatable = false,length = 50)
+    private UUID id;
 
     private String name;
     private String type;
     private String category;
     private LocalDateTime uploadDate;
     @Lob
-//    @Basic(fetch = FetchType.LAZY)
     private byte[] data;
 
     public String getType() {

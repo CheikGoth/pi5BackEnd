@@ -7,15 +7,18 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-public interface DocumentRepository extends JpaRepository<Document, Long> {
+public interface DocumentRepository extends JpaRepository<Document, UUID> {
+
+    // Fetch document details by ID as a list of selected fields
     @Query("SELECT d.id, d.name, d.category, d.type, d.uploadDate FROM Document d WHERE d.id = :id")
-    List<Object[]> getDocumentById(@Param("id") Long id);
-    Optional<Document> findById(Long id);
+    List<Object[]> getDocumentById(@Param("id") UUID id);
 
+    // Override findById for String ID (optional, since JpaRepository already provides this)
+    Optional<Document> findById(UUID id);
 
-    @Query("SELECT d.id, d.name, d.category, d.type,d.uploadDate FROM Document d order by d.uploadDate desc")
+    // Fetch all documents with selected fields, ordered by uploadDate in descending order
+    @Query("SELECT d.id, d.name, d.category, d.type, d.uploadDate FROM Document d ORDER BY d.uploadDate DESC")
     List<Object[]> findAllDocumentsFields();
-
-
 }

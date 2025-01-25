@@ -14,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
@@ -41,11 +42,11 @@ public class DocumentController {
         return documentService.getDocumentsFieldsAsKeyValue();
     }
     @GetMapping("/{id}")
-    public List<Map<String, Object>> getDocumentFieldsById(@PathVariable Long id) {
+    public List<Map<String, Object>> getDocumentFieldsById(@PathVariable UUID id) {
         return documentService.getDocumentFieldsById(id);
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteDocumentById(@PathVariable Long id) {
+    public ResponseEntity<String> deleteDocumentById(@PathVariable UUID id) {
         try {
             documentService.deleteDocumentById(id);
             return ResponseEntity.ok("Document with ID " + id + " has been successfully deleted.");
@@ -60,7 +61,7 @@ public class DocumentController {
     @GetMapping("/download/{id}")
     @Transactional
 
-    public ResponseEntity<byte[]> downloadFile(@PathVariable Long id) {
+    public ResponseEntity<byte[]> downloadFile(@PathVariable UUID id) {
         Document document = documentService.getDocumentById(id);
 
         String fileName = document.getName();

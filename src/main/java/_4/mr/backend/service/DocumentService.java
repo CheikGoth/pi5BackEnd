@@ -13,10 +13,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class DocumentService {
@@ -66,7 +63,7 @@ public class DocumentService {
     }
 
     // Méthode pour retourner List<Map<String, Object>>
-    public List<Map<String, Object>> getDocumentFieldsById(Long id) {
+    public List<Map<String, Object>> getDocumentFieldsById(UUID id) {
         List<Object[]> rows = documentRepository.getDocumentById(id);
         List<Map<String, Object>> result = new ArrayList<>();
 
@@ -86,11 +83,11 @@ public class DocumentService {
 
         return result;
     }
-    public Document getDocumentById(Long id) {
+    public Document getDocumentById(UUID id) {
         return documentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
     }
-    public void deleteDocumentById(Long id) {
+    public void deleteDocumentById(UUID id) {
         if (!documentRepository.existsById(id)) {
             throw new IllegalArgumentException("Document with ID " + id + " does not exist.");
         }
