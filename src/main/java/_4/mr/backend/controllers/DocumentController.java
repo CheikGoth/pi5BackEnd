@@ -24,7 +24,10 @@ public class DocumentController {
     @Autowired
     private DocumentService documentService;
 
-
+    @GetMapping
+    public ResponseEntity<?> blockDocuments() {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access to this route is blocked.");
+    }
     @PostMapping("/upload")
     public ResponseEntity<String> uploadFile(
             @RequestParam("file") MultipartFile file,

@@ -16,7 +16,7 @@ public class Document {
     @Id
 
     @GeneratedValue
-    @Column(nullable = false, updatable = false,length = 50)
+    @Column(nullable = false, updatable = false,length = 100)
     private UUID id;
 
     private String name;
