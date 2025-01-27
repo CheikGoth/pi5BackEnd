@@ -35,4 +35,5 @@ public class CustomExceptionHandler {
     public ResponseEntity<String> handleGeneralException(Exception e) {
         return new ResponseEntity<>("Une erreur inattendue est survenue.", HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
 }

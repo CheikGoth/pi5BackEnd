@@ -25,7 +25,7 @@ public class AuthServiceImpl implements AuthService {
         User user = new User();
         user.setName(signupDTO.getName());
         user.setEmail(signupDTO.getEmail());
-        user.setPhoneNumber(signupDTO.getPhoneNumber());
+
         user.setRole(signupDTO.getRole());
         user.setActive(false);
         user.setPassword(new BCryptPasswordEncoder().encode(signupDTO.getPassword()));

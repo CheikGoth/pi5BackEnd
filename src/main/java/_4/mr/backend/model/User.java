@@ -20,7 +20,7 @@ public class User {
     private String email;
     @Column(unique=true, nullable = false)
     private String password;
-    @Column(unique=true, nullable = false, length = 8)
+    @Column(unique=true, nullable = true, length = 30)
     private String phoneNumber;
     private String role;
     private String otp;

@@ -1,5 +1,6 @@
 package _4.mr.backend.dtos;
 
+import jakarta.persistence.Column;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,9 +16,8 @@ public class SignupDTO {
 
     private String password;
 
-    private String phoneNumber;
 
-    private String role;
+    private  String  role="USER";
 
     public String getName() {
         return name;
@@ -43,13 +43,6 @@ public class SignupDTO {
         this.password = password;
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
 
     public String getRole() {
         return role;
