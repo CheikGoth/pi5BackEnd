@@ -11,14 +11,11 @@ import java.util.UUID;
 
 public interface DocumentRepository extends JpaRepository<Document, UUID> {
 
-    // Fetch document details by ID as a list of selected fields
-    @Query("SELECT d.id, d.name, d.category, d.type, d.uploadDate FROM Document d WHERE d.id = :id")
-    List<Object[]> getDocumentById(@Param("id") UUID id);
-
-    // Override findById for String ID (optional, since JpaRepository already provides this)
-    Optional<Document> findById(UUID id);
+    // Fetch document details by ID (returns a single row, so we use Optional<Object[]>)
+    @Query("SELECT d.id, d.name, d.category.name, d.type, d.uploadDate FROM Document d WHERE d.id = :id")
+    Optional<Object[]> getDocumentById(@Param("id") UUID id);
 
     // Fetch all documents with selected fields, ordered by uploadDate in descending order
-    @Query("SELECT d.id, d.name, d.category, d.type, d.uploadDate FROM Document d ORDER BY d.uploadDate DESC")
+    @Query("SELECT d.id, d.name, d.category.name, d.type, d.uploadDate FROM Document d ORDER BY d.uploadDate DESC")
     List<Object[]> findAllDocumentsFields();
 }

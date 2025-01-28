@@ -21,7 +21,10 @@ public class Document {
 
     private String name;
     private String type;
-    private String category;
+
+   @ManyToOne
+   @JoinColumn(name = "category_id")
+   private Category category;
     private LocalDateTime uploadDate;
     @Lob
     private byte[] data;
@@ -44,11 +47,11 @@ public class Document {
         this.name = name;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 

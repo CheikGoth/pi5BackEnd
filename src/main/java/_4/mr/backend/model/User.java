@@ -22,7 +22,7 @@ public class User {
     private String password;
     @Column(unique=true, nullable = true, length = 30)
     private String phoneNumber;
-    private String role;
+    private String roles;
     private String otp;
     private boolean isActive;
 
@@ -66,12 +66,12 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getRole() {
-        return role;
+    public String getRoles() {
+        return roles;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    public void setRole(String roles) {
+        this.roles = roles;
     }
 
     public String getOtp() {

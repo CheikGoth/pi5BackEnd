@@ -47,7 +47,7 @@ public class AuthServiceImpl implements AuthService {
         userDTO.setEmail(createdUser.getEmail());
         userDTO.setName(createdUser.getName());
         userDTO.setPhoneNumber(createdUser.getPhoneNumber());
-        userDTO.setRole(createdUser.getRole());
+        userDTO.setRole(createdUser.getRoles());
         return userDTO;
     }
 
