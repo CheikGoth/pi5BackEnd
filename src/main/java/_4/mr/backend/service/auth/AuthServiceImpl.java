@@ -1,11 +1,13 @@
 package _4.mr.backend.service.auth;
 
+import _4.mr.backend.controllers.EmailAlreadyExistsException;
 import _4.mr.backend.dtos.SignupDTO;
 import _4.mr.backend.service.UserService;
 import _4.mr.backend.dtos.UserDTO;
 import _4.mr.backend.model.User;
 import _4.mr.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +25,13 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserDTO createUser(SignupDTO signupDTO) {
         User user = new User();
+        User existingUser = userRepository.findFirstByEmail(signupDTO.getEmail());
+        if (existingUser != null) {
+            // Throw a custom exception instead of DataIntegrityViolationException
+            throw new EmailAlreadyExistsException("L'email spécifié existe déjà : " + signupDTO.getEmail());
+        }
         user.setName(signupDTO.getName());
+
         user.setEmail(signupDTO.getEmail());
 
         user.setRole(signupDTO.getRole());

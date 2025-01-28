@@ -11,11 +11,12 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
+import _4.mr.backend.repository.UserRepository;
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
 public class SignupController {
-
+    @Autowired
+    private UserRepository userRepository;
     @Autowired
     private AuthService authService;
 
@@ -25,6 +26,7 @@ public class SignupController {
        if (createdUser == null){
            return new ResponseEntity<>("User not created, come again later!", HttpStatus.BAD_REQUEST);
        }
+
        return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
     }
 
