@@ -40,6 +40,7 @@ public class DocumentService {
         document.setType(file.getContentType());
         document.setCategory(category);
         document.setUploadDate(LocalDateTime.now());
+        document.setFileSize(Document.formatFileSize(file.getSize()));
 
         try (InputStream inputStream = file.getInputStream()) {
             document.setData(inputStream.readAllBytes());

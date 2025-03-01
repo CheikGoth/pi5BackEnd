@@ -41,11 +41,16 @@ public class WebSecurityConfiguration {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/login", "/register","/forgot-password", "/verify-otp", "/reset-password").permitAll()
-//                        .requestMatchers("/documents/All").hasRole("USER") // Only USERS can access
-
+                        .requestMatchers("/documents/All").hasAnyRole("USER","ADMIN") // Only USERS can access
+                        .requestMatchers("/documents/download").hasAnyRole("USER","ADMIN")
+//                        .requestMatchers("/documents/upload").hasAnyRole("ADMIN")
+                        .requestMatchers("/documents/**").hasAnyRole("ADMIN")
 
                                 // Allow ADMIN to access everything
-                                .requestMatchers("/documents/**").permitAll()
+
+
+
+
 
 
                         .requestMatchers("/api/**").authenticated()
